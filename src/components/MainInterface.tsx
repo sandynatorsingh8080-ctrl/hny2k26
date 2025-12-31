@@ -1,19 +1,19 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Info, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Play, Info, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft, Volume2, VolumeX } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 
-// Duplicating images for a better scrolling feel on mobile
-const baseImages = [
+const images = [
     import.meta.env.BASE_URL + 'images/p1.png',
     import.meta.env.BASE_URL + 'images/p2.png',
     import.meta.env.BASE_URL + 'images/p3.png',
     import.meta.env.BASE_URL + 'images/p4.png',
 ];
-const images = [...baseImages, ...baseImages]; // 8 images total
 
 export default function MainInterface() {
     const [showCollage, setShowCollage] = useState(false);
     const [wishSequenceState, setWishSequenceState] = useState<'idle' | 'intro' | 'magic' | 'final'>('idle');
+    const [isMuted, setIsMuted] = useState(false); // Default to not muted (will try autocomplete)
+    const audioRef = useRef<HTMLAudioElement | null>(null);
 
     // Reveal State
     const [activeReveal, setActiveReveal] = useState<{
@@ -28,7 +28,45 @@ export default function MainInterface() {
 
     const handleStart2026 = () => {
         setWishSequenceState('intro');
+        // Ensure music plays if it wasn't already
+        if (audioRef.current && audioRef.current.paused && !isMuted) {
+            audioRef.current.play().catch(() => setIsMuted(true));
+        }
     };
+
+    // Audio Autoplay
+    useEffect(() => {
+        const audio = new Audio("https://cdn.pixabay.com/download/audio/2022/10/25/audio_2db50bd519.mp3?filename=relaxed-vlog-night-street-131746.mp3");
+        audio.loop = true;
+        audio.volume = 0.5;
+        audioRef.current = audio;
+
+        // Try to play immediately
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {
+                // Auto-play was prevented
+                setIsMuted(true);
+            });
+        }
+
+        return () => {
+            audio.pause();
+            audioRef.current = null;
+        }
+    }, []);
+
+    const toggleMute = () => {
+        if (audioRef.current) {
+            if (isMuted) {
+                audioRef.current.play();
+                setIsMuted(false);
+            } else {
+                audioRef.current.pause();
+                setIsMuted(true);
+            }
+        }
+    }
 
     // Sequence Controller
     useEffect(() => {
@@ -55,6 +93,9 @@ export default function MainInterface() {
             <nav className="fixed top-0 w-full z-40 bg-gradient-to-b from-black/90 to-transparent p-4 flex items-center justify-between backdrop-blur-sm">
                 <h1 className="text-[#E50914] text-xl font-bold tracking-tighter cursor-pointer">PRABHFLIX</h1>
                 <div className="flex items-center gap-4 text-white">
+                    <button onClick={toggleMute} className="p-2 hover:bg-white/10 rounded-full transition">
+                        {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                    </button>
                     <div className="w-8 h-8 rounded bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center font-bold text-sm shadow-lg">P</div>
                 </div>
             </nav>
