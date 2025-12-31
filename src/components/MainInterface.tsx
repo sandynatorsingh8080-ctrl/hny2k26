@@ -3,10 +3,10 @@ import { Play, Info, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft
 import { useState, useRef, useEffect } from 'react';
 
 const images = [
-    '/images/p1.png',
-    '/images/p2.png',
-    '/images/p3.png',
-    '/images/p4.png',
+    import.meta.env.BASE_URL + 'images/p1.png',
+    import.meta.env.BASE_URL + 'images/p2.png',
+    import.meta.env.BASE_URL + 'images/p3.png',
+    import.meta.env.BASE_URL + 'images/p4.png',
 ];
 
 export default function MainInterface() {
@@ -97,7 +97,7 @@ export default function MainInterface() {
                         <br />
                         Fan of <strong>Horror & Crime</strong>. Likes the <strong>Conjuring Universe</strong>, <strong>Stranger Things</strong>, <strong>K-Dramas</strong>, <strong>Harry Potter</strong>, and more.
                         <br />
-                        <span className="text-sm text-gray-400 mt-2 block">98% Match • 2026 • Supernatural Success</span>
+                        <span className="text-sm text-gray-400 mt-2 block">Positive Match • 2026 • Supernatural Success</span>
                     </motion.p>
 
                     <div className="flex gap-2 flex-wrap text-xs md:text-sm font-bold uppercase tracking-widest text-[#E50914]/80 mt-2">
