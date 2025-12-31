@@ -349,7 +349,6 @@ export default function MainInterface() {
                     icon={<Heart className="w-6 h-6" />}
                     title="K-Drama Universe"
                     subtitle="Main Character Energy."
-                    quote='"Fighting!"'
                     bg="bg-gradient-to-br from-black via-pink-900/20 to-black"
                     image="https://placehold.co/600x800/FFB7B2/000?text=K-Drama"
                 >
