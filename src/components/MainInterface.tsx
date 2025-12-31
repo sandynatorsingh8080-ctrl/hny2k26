@@ -9,10 +9,17 @@ const images = [
     import.meta.env.BASE_URL + 'images/p4.png',
 ];
 
+const kDramaEpisodes = [
+    { title: "The Beginning", image: images[0] },
+    { title: "Plot Twist", image: images[1] },
+    { title: "Main Character", image: images[2] },
+    { title: "Happy Ending", image: images[3] },
+];
+
 export default function MainInterface() {
     const [showCollage, setShowCollage] = useState(false);
     const [wishSequenceState, setWishSequenceState] = useState<'idle' | 'intro' | 'magic' | 'final'>('idle');
-    const [isMuted, setIsMuted] = useState(false); // Default to not muted (will try autocomplete)
+    const [isMuted, setIsMuted] = useState(false);
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     // Reveal State
@@ -29,29 +36,39 @@ export default function MainInterface() {
     const handleStart2026 = () => {
         setWishSequenceState('intro');
         // Ensure music plays if it wasn't already
-        if (audioRef.current && audioRef.current.paused && !isMuted) {
-            audioRef.current.play().catch(() => setIsMuted(true));
+        if (audioRef.current && audioRef.current.paused) {
+            audioRef.current.play().then(() => setIsMuted(false)).catch(console.error);
         }
     };
 
-    // Audio Autoplay
+    // Audio Autoplay & Unmute Force
     useEffect(() => {
-        const audioPath = import.meta.env.BASE_URL + 'bg_music_v2.mp3';
+        const audioPath = import.meta.env.BASE_URL + 'bg_music_v3.mp3';
         const audio = new Audio(audioPath);
         audio.loop = true;
-        audio.volume = 0.5;
+        audio.volume = 0.6; // Slightly louder for impact
         audioRef.current = audio;
 
-        // Try to play immediately
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(() => {
-                // Auto-play was prevented
-                setIsMuted(true);
-            });
-        }
+        // 1. Try immediate autoplay
+        audio.play().catch(() => {
+            console.log("Autoplay blocked - waiting for interaction");
+            setIsMuted(true);
+        });
+
+        // 2. Global unlock on ANY click
+        const unlockAudio = () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    setIsMuted(false);
+                });
+            }
+        };
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('touchstart', unlockAudio);
 
         return () => {
+            document.removeEventListener('click', unlockAudio);
+            document.removeEventListener('touchstart', unlockAudio);
             audio.pause();
             audioRef.current = null;
         }
@@ -141,7 +158,7 @@ export default function MainInterface() {
                         <br />
                         Fan of <strong>Horror & Crime</strong>. Likes the <strong>Conjuring Universe</strong>, <strong>Stranger Things</strong>, <strong>K-Dramas</strong>, <strong>Harry Potter</strong>, and more.
                         <br />
-                        <span className="text-sm text-gray-400 mt-2 block">Top Pick for You • 2026</span>
+                        <span className="text-sm text-gray-400 mt-2 block">98% Match • 2026 • Limited Series</span>
                     </motion.p>
 
                     <div className="flex gap-2 flex-wrap text-xs md:text-sm font-bold uppercase tracking-widest text-[#E50914]/80 mt-2">
@@ -316,11 +333,12 @@ export default function MainInterface() {
                     image="https://placehold.co/600x800/FFB7B2/000?text=K-Drama"
                 >
                     <div className="flex gap-4 overflow-x-auto no-scrollbar pb-8 px-4 w-full justify-start md:justify-center">
-                        {images.map((img, i) => (
+                        {kDramaEpisodes.map((episode, i) => (
                             <PhotoCard
                                 key={i}
                                 title={`Episode ${i + 1}`}
-                                image={img}
+                                subtitle={episode.title}
+                                image={episode.image}
                             />
                         ))}
                     </div>
@@ -599,15 +617,16 @@ function FloatingCard({ title, image, onClick, delay }: any) {
     )
 }
 
-function PhotoCard({ title, image }: any) {
+function PhotoCard({ title, subtitle, image }: any) {
     return (
         <motion.div
             className="flex-none w-[200px] md:w-[240px] aspect-[3/4] bg-zinc-900 rounded-lg relative overflow-hidden shadow-2xl group border border-white/5"
             whileTap={{ scale: 0.98 }}
         >
             <img src={image} alt={title} className="w-full h-full object-cover" loading="lazy" />
-            <div className="absolute bottom-0 inset-x-0 bg-black/60 backdrop-blur-sm p-3">
-                <p className="text-white font-medium text-sm text-center">{title}</p>
+            <div className="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-md p-3 border-t border-white/10">
+                <p className="text-gray-400 font-bold text-xs uppercase tracking-wider mb-1">{title}</p>
+                <p className="text-white font-medium text-sm leading-tight">{subtitle}</p>
             </div>
         </motion.div>
     )
