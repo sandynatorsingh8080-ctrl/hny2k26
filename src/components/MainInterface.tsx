@@ -240,7 +240,7 @@ export default function MainInterface() {
                     image="https://placehold.co/600x800/111/E50914?text=Stranger+Things"
                 >
                     <div className="w-full flex justify-center px-4">
-                        <div className="bg-[#e4e4e7] text-black w-full max-w-lg p-6 md:p-8 rounded-sm shadow-2xl skew-x-1 border-l-8 border-red-600 relative overflow-hidden font-serif">
+                        <div className="bg-[#e4e4e7] text-black w-full max-w-lg p-6 md:p-8 rounded-sm shadow-xl border-l-8 border-red-600 relative overflow-hidden font-serif">
                             <div className="absolute top-0 right-0 p-4 opacity-10">
                                 <Tv className="w-32 h-32" />
                             </div>
@@ -533,7 +533,7 @@ function FandomSection({ icon, title, subtitle, quote, bg, image, children }: an
         >
             {/* Background Image Accent */}
             <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay">
-                <img src={image} className="w-full h-full object-cover blur-sm" />
+                <img src={image} className="w-full h-full object-cover" />
             </div>
 
             <div className="relative z-10 max-w-2xl px-6 space-y-4">
@@ -559,7 +559,7 @@ function FandomSection({ icon, title, subtitle, quote, bg, image, children }: an
 function StoryCard({ title, image, onClick }: any) {
     return (
         <motion.div
-            className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-white/5"
+            className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-white/5 will-change-transform"
             whileHover={{ scale: 1.05, y: -10 }}
             whileTap={{ scale: 0.95 }}
             onClick={onClick}
@@ -576,12 +576,12 @@ function StoryCard({ title, image, onClick }: any) {
 function FloatingCard({ title, image, onClick, delay }: any) {
     return (
         <motion.div
-            className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-blue-500/20"
+            className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-blue-500/20 will-change-transform"
             animate={{
-                y: [0, -15, 0],
+                y: [0, -10, 0],
             }}
             transition={{
-                duration: 3,
+                duration: 4,
                 repeat: Infinity,
                 ease: "easeInOut",
                 delay: delay
