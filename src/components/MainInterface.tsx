@@ -20,6 +20,7 @@ export default function MainInterface() {
     const [showCollage, setShowCollage] = useState(false);
     const [wishSequenceState, setWishSequenceState] = useState<'idle' | 'intro' | 'magic' | 'final'>('idle');
     const [isMuted, setIsMuted] = useState(false);
+    const [showSplash, setShowSplash] = useState(true); // New Splash State
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     // Reveal State
@@ -36,12 +37,20 @@ export default function MainInterface() {
     const handleStart2026 = () => {
         setWishSequenceState('intro');
         // Ensure music plays if it wasn't already
-        if (audioRef.current && audioRef.current.paused) {
-            audioRef.current.play().then(() => setIsMuted(false)).catch(console.error);
+        // This logic is now handled by the splash screen click
+    };
+
+    // Splash Screen Click Handler (The Magic Key)
+    const handleSplashClick = () => {
+        setShowSplash(false);
+        if (audioRef.current) {
+            audioRef.current.play()
+                .then(() => setIsMuted(false))
+                .catch(e => console.error("Play failed", e));
         }
     };
 
-    // Audio Autoplay & Unmute Force
+    // Audio Setup
     useEffect(() => {
         // User manually added this file. Ensure it exists in /public/hp_theme.mp3
         const audioPath = import.meta.env.BASE_URL + 'hp_theme.mp3';
@@ -50,36 +59,10 @@ export default function MainInterface() {
         audio.volume = 0.6;
         audioRef.current = audio;
 
-        // 1. Try immediate autoplay
-        const attemptPlay = async () => {
-            try {
-                await audio.play();
-                setIsMuted(false);
-            } catch (err) {
-                console.log("Autoplay blocked (expected) - waiting for interaction");
-                setIsMuted(true);
-            }
-        };
-        attemptPlay();
-
-        // 2. Global unlock on ANY interaction
-        const unlockAudio = () => {
-            if (audio.paused) {
-                audio.play().then(() => {
-                    setIsMuted(false);
-                }).catch(e => console.error("Play failed", e));
-            }
-        };
-
-        // Listen to basically everything to catch the first interaction
-        document.addEventListener('click', unlockAudio, { once: true });
-        document.addEventListener('touchstart', unlockAudio, { once: true });
-        document.addEventListener('keydown', unlockAudio, { once: true });
+        // The autoplay logic is now handled by the splash screen click
+        // We initialize the audio here, but don't attempt to play it until user interaction.
 
         return () => {
-            document.removeEventListener('click', unlockAudio);
-            document.removeEventListener('touchstart', unlockAudio);
-            document.removeEventListener('keydown', unlockAudio);
             audio.pause();
             audioRef.current = null;
         }
@@ -117,6 +100,33 @@ export default function MainInterface() {
 
     return (
         <div className="min-h-screen bg-black text-white font-sans selection:bg-red-600 selection:text-white overflow-x-hidden pb-safe">
+
+            {/* SPLASH SCREEN OVERLAY */}
+            <AnimatePresence>
+                {showSplash && (
+                    <motion.div
+                        initial={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center cursor-pointer"
+                        onClick={handleSplashClick}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 1 }}
+                            className="text-center space-y-6"
+                        >
+                            <h1 className="text-[#E50914] text-5xl md:text-7xl font-black tracking-tighter drop-shadow-2xl">
+                                PRABHFLIX
+                            </h1>
+                            <p className="text-gray-400 text-sm uppercase tracking-[0.3em] font-medium animate-pulse">
+                                Tap to Enter 2026
+                            </p>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
             {/* Navbar */}
             <nav className="fixed top-0 w-full z-40 bg-gradient-to-b from-black/90 to-transparent p-4 flex items-center justify-between backdrop-blur-sm">
