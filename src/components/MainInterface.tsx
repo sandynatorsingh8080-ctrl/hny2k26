@@ -253,7 +253,7 @@ export default function MainInterface() {
                             image="https://placehold.co/300x400/220000/red?text=Prophecy"
                             onClick={() => openReveal({
                                 img: images[1],
-                                msg: "The spirits have spoken... Clear skies, great shows, and endless wins ahead! ✨",
+                                msg: "The spirits have spoken... Clear skies, great health, and endless success ahead! ✨",
                                 theme: "red",
                                 mysteryTitle: "PROPHECY 2026",
                                 type: 'horror',
@@ -508,7 +508,7 @@ export default function MainInterface() {
                                             Wishing you and your family a beautiful year ahead filled with happiness, health, and prosperity.
                                         </p>
                                         <p className="text-gray-300 text-lg leading-relaxed mb-8">
-                                            May 2026 be your best season yet. <br />
+                                            May 2026 be your best year yet. <br />
                                             Full of endless joy, cherished memories, and magical success!
                                         </p>
 
