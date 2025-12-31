@@ -36,7 +36,7 @@ export default function MainInterface() {
 
     // Audio Autoplay
     useEffect(() => {
-        const audioPath = import.meta.env.BASE_URL + 'background.mp3';
+        const audioPath = import.meta.env.BASE_URL + 'bg_music_v2.mp3';
         const audio = new Audio(audioPath);
         audio.loop = true;
         audio.volume = 0.5;
