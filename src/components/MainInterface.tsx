@@ -135,13 +135,13 @@ export default function MainInterface() {
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.2 }}
-                        className="text-gray-300 text-lg md:text-xl font-medium drop-shadow-md max-w-xl leading-relaxed"
+                        className="text-gray-200 text-lg md:text-xl font-medium drop-shadow-md max-w-xl leading-relaxed"
                     >
-                        Starring <strong className="text-white text-2xl md:text-3xl font-bold tracking-wide block md:inline my-1 md:my-0">Prabhleen Kaur</strong>.
+                        Starring <strong>Prabhleen Kaur</strong>.
                         <br />
-                        Likes <strong className="text-[#E50914]">Horror & Crime</strong>. Into the <strong className="text-[#E50914]">Conjuring Universe</strong>, <strong className="text-[#E50914]">Stranger Things</strong>, <strong className="text-[#E50914]">K-Dramas</strong>, <strong className="text-[#E50914]">Harry Potter</strong>, and more.
+                        Fan of <strong>Horror & Crime</strong>. Likes the <strong>Conjuring Universe</strong>, <strong>Stranger Things</strong>, <strong>K-Dramas</strong>, <strong>Harry Potter</strong>, and more.
                         <br />
-                        <span className="text-sm text-gray-400 mt-4 block font-mono tracking-widest uppercase">Positive Match • 2026 • Supernatural Success</span>
+                        <span className="text-sm text-gray-400 mt-2 block">Positive Match • 2026 • Supernatural Success</span>
                     </motion.p>
 
                     <div className="flex gap-2 flex-wrap text-xs md:text-sm font-bold uppercase tracking-widest text-[#E50914]/80 mt-2">
