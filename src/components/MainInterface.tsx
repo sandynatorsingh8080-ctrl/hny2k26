@@ -43,32 +43,43 @@ export default function MainInterface() {
 
     // Audio Autoplay & Unmute Force
     useEffect(() => {
-        const audioPath = import.meta.env.BASE_URL + 'bg_music_v3.mp3';
+        // User manually added this file. Ensure it exists in /public/hp_theme.mp3
+        const audioPath = import.meta.env.BASE_URL + 'hp_theme.mp3';
         const audio = new Audio(audioPath);
         audio.loop = true;
-        audio.volume = 0.6; // Slightly louder for impact
+        audio.volume = 0.6;
         audioRef.current = audio;
 
         // 1. Try immediate autoplay
-        audio.play().catch(() => {
-            console.log("Autoplay blocked - waiting for interaction");
-            setIsMuted(true);
-        });
+        const attemptPlay = async () => {
+            try {
+                await audio.play();
+                setIsMuted(false);
+            } catch (err) {
+                console.log("Autoplay blocked (expected) - waiting for interaction");
+                setIsMuted(true);
+            }
+        };
+        attemptPlay();
 
-        // 2. Global unlock on ANY click
+        // 2. Global unlock on ANY interaction
         const unlockAudio = () => {
             if (audio.paused) {
                 audio.play().then(() => {
                     setIsMuted(false);
-                });
+                }).catch(e => console.error("Play failed", e));
             }
         };
-        document.addEventListener('click', unlockAudio);
-        document.addEventListener('touchstart', unlockAudio);
+
+        // Listen to basically everything to catch the first interaction
+        document.addEventListener('click', unlockAudio, { once: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
 
         return () => {
             document.removeEventListener('click', unlockAudio);
             document.removeEventListener('touchstart', unlockAudio);
+            document.removeEventListener('keydown', unlockAudio);
             audio.pause();
             audioRef.current = null;
         }
