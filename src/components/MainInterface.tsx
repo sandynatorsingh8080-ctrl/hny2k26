@@ -52,8 +52,8 @@ export default function MainInterface() {
 
     // Audio Setup
     useEffect(() => {
-        // User manually added this file. Ensure it exists in /public/hp_theme.mp3
-        const audioPath = import.meta.env.BASE_URL + 'hp_theme.mp3';
+        // User manually added this file. Ensure it exists in /public/river.mp3
+        const audioPath = import.meta.env.BASE_URL + 'river.mp3';
         const audio = new Audio(audioPath);
         audio.loop = true;
         audio.volume = 0.6;
