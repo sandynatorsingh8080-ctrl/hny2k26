@@ -1,13 +1,15 @@
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Info, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
-const images = [
+// Duplicating images for a better scrolling feel on mobile
+const baseImages = [
     import.meta.env.BASE_URL + 'images/p1.png',
     import.meta.env.BASE_URL + 'images/p2.png',
     import.meta.env.BASE_URL + 'images/p3.png',
     import.meta.env.BASE_URL + 'images/p4.png',
 ];
+const images = [...baseImages, ...baseImages]; // 8 images total
 
 export default function MainInterface() {
     const [showCollage, setShowCollage] = useState(false);
@@ -31,11 +33,11 @@ export default function MainInterface() {
     // Sequence Controller
     useEffect(() => {
         if (wishSequenceState === 'intro') {
-            const timer = setTimeout(() => setWishSequenceState('magic'), 2500); // Horror suspense
+            const timer = setTimeout(() => setWishSequenceState('magic'), 2500);
             return () => clearTimeout(timer);
         }
         if (wishSequenceState === 'magic') {
-            const timer = setTimeout(() => setWishSequenceState('final'), 2500); // Magic reveal
+            const timer = setTimeout(() => setWishSequenceState('final'), 2500);
             return () => clearTimeout(timer);
         }
     }, [wishSequenceState]);
@@ -47,7 +49,7 @@ export default function MainInterface() {
     }
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-red-600 selection:text-white overflow-x-hidden pb-10">
+        <div className="min-h-screen bg-black text-white font-sans selection:bg-red-600 selection:text-white overflow-x-hidden pb-safe">
 
             {/* Navbar */}
             <nav className="fixed top-0 w-full z-40 bg-gradient-to-b from-black/90 to-transparent p-4 flex items-center justify-between backdrop-blur-sm">
@@ -58,7 +60,7 @@ export default function MainInterface() {
             </nav>
 
             {/* Hero Section */}
-            <div className="relative h-screen w-full flex flex-col justify-end pb-20 md:pb-32">
+            <div className="relative h-[100dvh] w-full flex flex-col justify-end pb-20 md:pb-32">
                 <div className="absolute inset-0">
                     <img
                         src={images[0]}
@@ -129,8 +131,8 @@ export default function MainInterface() {
                 </div>
             </div>
 
-            {/* Immersive Fandom Sections */}
-            <div className="relative z-10 bg-[#141414] rounded-t-3xl -mt-6 border-t border-white/10 overflow-hidden">
+            {/* Immersive Fandom Sections - SIMPLIFIED LAYOUT */}
+            <div className="relative z-10 bg-[#141414] border-t border-white/10 overflow-hidden">
 
                 {/* 1. HORROR SECTION */}
                 <FandomSection
@@ -272,106 +274,78 @@ export default function MainInterface() {
                     image="https://placehold.co/600x800/FFB7B2/000?text=K-Drama"
                 >
                     <div className="flex gap-4 overflow-x-auto no-scrollbar pb-8 px-4 w-full justify-start md:justify-center">
-                        <PhotoCard
-                            title="Episode 1: The Visual"
-                            image={images[1]}
-                        />
-                        <PhotoCard
-                            title="Episode 2: The Vibe"
-                            image={images[2]}
-                        />
-                        <PhotoCard
-                            title="Episode 3: Plot Twist"
-                            image={images[0]}
-                        />
-                        <PhotoCard
-                            title="Episode 4: Finale"
-                            image={images[3]}
-                        />
+                        {images.map((img, i) => (
+                            <PhotoCard
+                                key={i}
+                                title={`Episode ${i + 1}`}
+                                image={img}
+                            />
+                        ))}
                     </div>
                 </FandomSection>
 
-                <div className="h-24 bg-black flex items-center justify-center text-gray-500 font-bold text-sm p-4 text-center tracking-wide">
+                {/* FOOTER */}
+                <div className="py-12 bg-black flex items-center justify-center text-gray-500 font-bold text-sm p-4 text-center tracking-wide border-t border-white/10">
                     Made with just the little things I got to know about you till now. :)
                 </div>
 
             </div>
 
             {/* REVEAL MODAL */}
-            <AnimatePresence>
-                {activeReveal && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6"
-                        onClick={() => setActiveReveal(null)}
+            {activeReveal && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in duration-300"
+                    onClick={() => setActiveReveal(null)}
+                >
+                    <div
+                        className="relative w-full max-w-sm animate-in zoom-in-95 duration-300"
+                        onClick={(e) => e.stopPropagation()}
                     >
-                        <motion.div
-                            initial={{ scale: 0.8 }}
-                            animate={{ scale: 1 }}
-                            exit={{ scale: 0.8 }}
-                            className="relative w-full max-w-sm"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <button className="absolute -top-12 right-0 text-white/50 hover:text-white" onClick={() => setActiveReveal(null)}>
-                                <X className="w-8 h-8" />
-                            </button>
+                        <button className="absolute -top-12 right-0 text-white/50 hover:text-white" onClick={() => setActiveReveal(null)}>
+                            <X className="w-8 h-8" />
+                        </button>
 
-                            {/* The Box / Closed State (Only for Horror/Box Mode) */}
-                            {!isBoxOpen && activeReveal.mode === 'box' ? (
-                                <motion.div
-                                    className={`bg-[#1a1a1a] rounded-3xl p-10 flex flex-col items-center justify-center text-center space-y-6 aspect-[3/4] cursor-pointer hover:bg-[#222] transition-colors border-2 border-red-900 border-dashed relative overflow-hidden`}
-                                    onClick={() => setIsBoxOpen(true)}
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30"></div>
-                                    <FolderOpen className="w-20 h-20 text-red-600 mb-2 animate-pulse" />
-                                    <div className="relative z-10">
-                                        <h3 className="text-2xl font-bold text-white uppercase tracking-widest">{activeReveal.mysteryTitle}</h3>
-                                        <p className="text-red-400/80 text-sm mt-2 font-mono">CONFIDENTIAL // TOP SECRET</p>
-                                        <p className="text-gray-500 text-xs mt-4">Tap to Unseal Evidence</p>
-                                    </div>
-                                </motion.div>
-                            ) : (
-                                /* The Reveal / Open State */
-                                <ShowReveal activeReveal={activeReveal} />
-                            )}
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                        {/* The Box / Closed State (Only for Horror/Box Mode) */}
+                        {!isBoxOpen && activeReveal.mode === 'box' ? (
+                            <motion.div
+                                className={`bg-[#1a1a1a] rounded-3xl p-10 flex flex-col items-center justify-center text-center space-y-6 aspect-[3/4] cursor-pointer hover:bg-[#222] transition-colors border-2 border-red-900 border-dashed relative overflow-hidden`}
+                                onClick={() => setIsBoxOpen(true)}
+                                whileTap={{ scale: 0.95 }}
+                            >
+                                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30"></div>
+                                <FolderOpen className="w-20 h-20 text-red-600 mb-2 animate-pulse" />
+                                <div className="relative z-10">
+                                    <h3 className="text-2xl font-bold text-white uppercase tracking-widest">{activeReveal.mysteryTitle}</h3>
+                                    <p className="text-red-400/80 text-sm mt-2 font-mono">CONFIDENTIAL // TOP SECRET</p>
+                                    <p className="text-gray-500 text-xs mt-4">Tap to Unseal Evidence</p>
+                                </div>
+                            </motion.div>
+                        ) : (
+                            /* The Reveal / Open State */
+                            <ShowReveal activeReveal={activeReveal} />
+                        )}
+                    </div>
+                </div>
+            )}
 
-            {/* Collage Modal (unchanged) */}
-            <AnimatePresence>
-                {showCollage && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4"
-                        onClick={() => setShowCollage(false)}
-                    >
-                        <div className="relative max-w-2xl w-full h-full md:h-auto overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 p-4 content-center">
-                            <button className="fixed top-4 right-4 text-white bg-white/10 rounded-full p-2 z-50 backdrop-blur-md">
-                                <X className="w-6 h-6" />
-                            </button>
-                            {images.map((src, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ y: 20, opacity: 0 }}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 group"
-                                >
-                                    <img src={src} className="w-full h-full object-cover bg-zinc-900 aspect-[4/5]" />
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {/* Collage Modal */}
+            {showCollage && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in duration-300"
+                    onClick={() => setShowCollage(false)}
+                >
+                    <div className="relative max-w-2xl w-full h-full md:h-auto overflow-y-auto grid grid-cols-2 gap-4 p-4 content-center">
+                        <button className="fixed top-4 right-4 text-white bg-white/10 rounded-full p-2 z-50 backdrop-blur-md">
+                            <X className="w-6 h-6" />
+                        </button>
+                        {images.map((src, i) => (
+                            <div key={i} className="rounded-xl overflow-hidden shadow-2xl border border-white/10 group">
+                                <img src={src} className="w-full h-full object-cover bg-zinc-900 aspect-[3/4]" loading="lazy" />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* PLAY 2026 SEQUENTIAL ANIMATION */}
             <AnimatePresence>
@@ -485,9 +459,8 @@ function ShowReveal({ activeReveal }: any) {
 
     return (
         <motion.div
-            initial={isMagic ? { scale: 0, rotate: 180 } : { opacity: 0, rotateY: 90 }}
-            animate={isMagic ? { scale: 1, rotate: 0 } : { opacity: 1, rotateY: 0 }}
-            transition={{ type: "spring", stiffness: 100 }}
+            initial={isMagic ? { scale: 0.8, rotate: 10 } : { opacity: 0, y: 20 }}
+            animate={isMagic ? { scale: 1, rotate: 0 } : { opacity: 1, y: 0 }}
             className={`bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-2xl border aspect-[3/4] relative group
                  ${isMagic ? 'border-yellow-500/30 shadow-yellow-500/20' : 'border-white/10'}
             `}
@@ -501,39 +474,26 @@ function ShowReveal({ activeReveal }: any) {
             )}
 
             <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-8`}>
-                <motion.p
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                    className="text-white font-bold text-center text-xl leading-snug drop-shadow-lg"
-                >
+                <p className="text-white font-bold text-center text-xl leading-snug drop-shadow-lg">
                     {activeReveal.msg}
-                </motion.p>
+                </p>
             </div>
         </motion.div>
     )
 }
 
 function FandomSection({ icon, title, subtitle, quote, bg, image, children }: any) {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "center center"]
-    });
-
-    // Parallax & Opacity effects
-    const opacity = useTransform(scrollYProgress, [0, 0.4], [0.5, 1]);
-    const scale = useTransform(scrollYProgress, [0, 0.4], [0.95, 1]);
-
     return (
         <motion.div
-            ref={ref}
-            style={{ opacity, scale }}
-            className={`min-h-[70vh] flex flex-col items-center justify-center py-16 md:py-24 text-center relative ${bg} border-b border-white/5 space-y-8`}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.8 }}
+            className={`min-h-[80vh] flex flex-col items-center justify-center py-16 md:py-24 text-center relative ${bg} border-b border-white/5 space-y-8`}
         >
-            {/* Background Image Accent */}
+            {/* Background Image Accent - No filters for mobile performance */}
             <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay">
-                <img src={image} className="w-full h-full object-cover" />
+                <img src={image} className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <div className="relative z-10 max-w-2xl px-6 space-y-4">
@@ -560,11 +520,10 @@ function StoryCard({ title, image, onClick }: any) {
     return (
         <motion.div
             className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-white/5 will-change-transform"
-            whileHover={{ scale: 1.05, y: -10 }}
             whileTap={{ scale: 0.95 }}
             onClick={onClick}
         >
-            <img src={image} alt={title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-300 pointer-events-none" />
+            <img src={image} alt={title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-300 pointer-events-none" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-4">
                 <p className="text-white font-bold text-sm text-center">{title}</p>
                 <p className="text-[10px] text-gray-400 text-center uppercase mt-1">Tap/Click</p>
@@ -578,7 +537,7 @@ function FloatingCard({ title, image, onClick, delay }: any) {
         <motion.div
             className="flex-none w-[160px] md:w-[200px] aspect-[2/3] bg-zinc-800 rounded-xl relative overflow-hidden cursor-pointer shadow-lg group border border-blue-500/20 will-change-transform"
             animate={{
-                y: [0, -10, 0],
+                y: [0, -8, 0],
             }}
             transition={{
                 duration: 4,
@@ -586,10 +545,10 @@ function FloatingCard({ title, image, onClick, delay }: any) {
                 ease: "easeInOut",
                 delay: delay
             }}
-            whileHover={{ scale: 1.1, y: -25, rotate: [0, -2, 2, 0] }}
+            whileTap={{ scale: 0.95 }}
             onClick={onClick}
         >
-            <img src={image} alt={title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-300 pointer-events-none" />
+            <img src={image} alt={title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-300 pointer-events-none" loading="lazy" />
             <div className="absolute inset-0 bg-blue-500/10 group-hover:bg-blue-500/0 transition" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-4">
                 <p className="text-white font-bold text-sm text-center font-serif text-blue-200">{title}</p>
@@ -602,9 +561,9 @@ function PhotoCard({ title, image }: any) {
     return (
         <motion.div
             className="flex-none w-[200px] md:w-[240px] aspect-[3/4] bg-zinc-900 rounded-lg relative overflow-hidden shadow-2xl group border border-white/5"
-            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
         >
-            <img src={image} alt={title} className="w-full h-full object-cover" />
+            <img src={image} alt={title} className="w-full h-full object-cover" loading="lazy" />
             <div className="absolute bottom-0 inset-x-0 bg-black/60 backdrop-blur-sm p-3">
                 <p className="text-white font-medium text-sm text-center">{title}</p>
             </div>
