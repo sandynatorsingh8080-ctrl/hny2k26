@@ -36,7 +36,8 @@ export default function MainInterface() {
 
     // Audio Autoplay
     useEffect(() => {
-        const audio = new Audio("https://cdn.pixabay.com/download/audio/2022/10/25/audio_2db50bd519.mp3?filename=relaxed-vlog-night-street-131746.mp3");
+        const audioPath = import.meta.env.BASE_URL + 'background.mp3';
+        const audio = new Audio(audioPath);
         audio.loop = true;
         audio.volume = 0.5;
         audioRef.current = audio;
