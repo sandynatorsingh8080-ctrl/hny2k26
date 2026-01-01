@@ -10,10 +10,10 @@ const images = [
 ];
 
 const kDramaEpisodes = [
-    { title: "The Beginning", image: images[0] },
-    { title: "Plot Twist", image: images[1] },
-    { title: "Main Character", image: images[2] },
-    { title: "Happy Ending", image: images[3] },
+    { title: "The Beginning", image: "https://placehold.co/400x600/1a1a1a/e50914?text=2026+Begins" },
+    { title: "Plot Twist", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Best+Year" },
+    { title: "Main Character", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Success" },
+    { title: "Happy Ending", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Happiness" },
 ];
 
 export default function MainInterface() {
@@ -228,7 +228,7 @@ export default function MainInterface() {
                             title="The Nun"
                             image="https://placehold.co/300x400/220000/red?text=The+Nun"
                             onClick={() => openReveal({
-                                img: images[2],
+                                img: "https://placehold.co/600x800/000/fff?text=No+More+Scaries+in+2026!",
                                 msg: "We checked the prophecy... The bad vibes? You're having 'Nun' of them. ✝️",
                                 theme: "red",
                                 mysteryTitle: "HOLY PROOF",
@@ -240,22 +240,10 @@ export default function MainInterface() {
                             title="Hide & Clap"
                             image="https://placehold.co/300x400/220000/red?text=Hide+%26+Clap"
                             onClick={() => openReveal({
-                                img: images[0],
+                                img: "https://placehold.co/600x800/000/fff?text=You+Win+2026!",
                                 msg: "👏 Clap! You caught the good vibes! No ghosts here, just a year full of wins. 🏆",
                                 theme: "red",
                                 mysteryTitle: "FOUND IT!",
-                                type: 'horror',
-                                mode: 'box'
-                            })}
-                        />
-                        <StoryCard
-                            title="Sealed Prophecy"
-                            image="https://placehold.co/300x400/220000/red?text=Prophecy"
-                            onClick={() => openReveal({
-                                img: images[1],
-                                msg: "The spirits have spoken... Clear skies, great health, and endless success ahead! ✨",
-                                theme: "red",
-                                mysteryTitle: "PROPHECY 2026",
                                 type: 'horror',
                                 mode: 'box'
                             })}
@@ -278,7 +266,7 @@ export default function MainInterface() {
                             title="Lumos!"
                             image="https://placehold.co/300x400/1a1a2e/f5cb5c?text=Lumos"
                             onClick={() => openReveal({
-                                img: images[3],
+                                img: "https://placehold.co/600x800/1a1a2e/f5cb5c?text=Bright+Future",
                                 msg: "You lit up the room! ✨ (A true wizard move).",
                                 theme: "blue",
                                 type: 'magic',
@@ -290,7 +278,7 @@ export default function MainInterface() {
                             title="Alohomora!"
                             image="https://placehold.co/300x400/1a1a2e/f5cb5c?text=Alohomora"
                             onClick={() => openReveal({
-                                img: images[0],
+                                img: "https://placehold.co/600x800/1a1a2e/f5cb5c?text=Magic+Is+Real",
                                 msg: "Unlocked: Unlimited Success for 2026! 🗝️",
                                 theme: "blue",
                                 type: 'magic',
@@ -302,7 +290,7 @@ export default function MainInterface() {
                             title="Accio!"
                             image="https://placehold.co/300x400/1a1a2e/f5cb5c?text=Accio"
                             onClick={() => openReveal({
-                                img: images[1],
+                                img: "https://placehold.co/600x800/1a1a2e/f5cb5c?text=Good+Vibes",
                                 msg: "Summoned: Good Vibes Only! 🧹",
                                 theme: "blue",
                                 type: 'magic',
