@@ -10,10 +10,10 @@ const images = [
 ];
 
 const kDramaEpisodes = [
-    { title: "The Beginning", image: "https://placehold.co/400x600/1a1a1a/e50914?text=2026+Begins" },
-    { title: "Plot Twist", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Best+Year" },
-    { title: "Main Character", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Success" },
-    { title: "Happy Ending", image: "https://placehold.co/400x600/1a1a1a/e50914?text=Happiness" },
+    { title: "The Beginning", image: images[0] },
+    { title: "Plot Twist", image: images[1] },
+    { title: "Main Character", image: images[2] },
+    { title: "Happy Ending", image: images[3] },
 ];
 
 export default function MainInterface() {
@@ -318,11 +318,11 @@ export default function MainInterface() {
                                 Confession
                             </h3>
                             <p className="text-base md:text-lg leading-relaxed font-bold text-gray-800">
-                                "Okay, I confess... I still haven't watched it. 🙈
+                                "I still haven't watched it. 🙈
                                 <br /><br />
                                 But I trust your taste implicitly. If you say it's legendary, then it is 11/10.
                                 <br /><br />
-                                (I promise I'll catch up in 2026! Don't feed me to the Demogorgon please!)"
+                                Definitely in my list for 2026!"
                             </p>
                             <div className="mt-8 flex justify-between items-end">
                                 <div className="text-sm font-mono text-gray-500">DATE: 01-01-2026</div>
