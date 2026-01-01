@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Info, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft, Volume2, VolumeX } from 'lucide-react';
+import { Play, X, Wand2, Ghost, Heart, Tv, Sparkles, FolderOpen, ArrowLeft, Volume2, VolumeX } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 
 const images = [
@@ -17,7 +17,7 @@ const kDramaEpisodes = [
 ];
 
 export default function MainInterface() {
-    const [showCollage, setShowCollage] = useState(false);
+
     const [wishSequenceState, setWishSequenceState] = useState<'idle' | 'intro' | 'magic' | 'final'>('idle');
     const [isMuted, setIsMuted] = useState(false);
     const [showSplash, setShowSplash] = useState(true); // New Splash State
@@ -201,12 +201,7 @@ export default function MainInterface() {
                         >
                             <Play className="fill-black w-5 h-5" /> Play 2026
                         </button>
-                        <button
-                            onClick={() => setShowCollage(true)}
-                            className="bg-white/20 backdrop-blur-md text-white px-8 py-3 rounded-lg flex items-center gap-2 font-bold hover:bg-white/30 transition active:scale-95 w-full md:w-auto justify-center"
-                        >
-                            <Info className="w-5 h-5" /> Gallery
-                        </button>
+
                     </motion.div>
                 </div>
             </div>
@@ -397,23 +392,7 @@ export default function MainInterface() {
             )}
 
             {/* Collage Modal */}
-            {showCollage && (
-                <div
-                    className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in duration-300"
-                    onClick={() => setShowCollage(false)}
-                >
-                    <div className="relative max-w-2xl w-full h-full md:h-auto overflow-y-auto grid grid-cols-2 gap-4 p-4 content-center">
-                        <button className="fixed top-4 right-4 text-white bg-white/10 rounded-full p-2 z-50 backdrop-blur-md">
-                            <X className="w-6 h-6" />
-                        </button>
-                        {images.map((src, i) => (
-                            <div key={i} className="rounded-xl overflow-hidden shadow-2xl border border-white/10 group">
-                                <img src={src} className="w-full h-full object-cover bg-zinc-900 aspect-[3/4]" loading="lazy" />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
+
 
             {/* PLAY 2026 SEQUENTIAL ANIMATION */}
             <AnimatePresence>
