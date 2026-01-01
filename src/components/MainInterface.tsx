@@ -228,7 +228,7 @@ export default function MainInterface() {
                             title="The Nun"
                             image="https://placehold.co/300x400/220000/red?text=The+Nun"
                             onClick={() => openReveal({
-                                img: "https://placehold.co/600x800/000/fff?text=No+More+Scaries+in+2026!",
+                                img: images[2],
                                 msg: "We checked the prophecy... The bad vibes? You're having 'Nun' of them. ✝️",
                                 theme: "red",
                                 mysteryTitle: "HOLY PROOF",
@@ -240,7 +240,7 @@ export default function MainInterface() {
                             title="Hide & Clap"
                             image="https://placehold.co/300x400/220000/red?text=Hide+%26+Clap"
                             onClick={() => openReveal({
-                                img: "https://placehold.co/600x800/000/fff?text=You+Win+2026!",
+                                img: images[0],
                                 msg: "👏 Clap! You caught the good vibes! No ghosts here, just a year full of wins. 🏆",
                                 theme: "red",
                                 mysteryTitle: "FOUND IT!",
